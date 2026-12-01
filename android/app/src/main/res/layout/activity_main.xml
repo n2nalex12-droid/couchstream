@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111318">
+
+    <!-- ================= Setup screen ================= -->
+    <ScrollView
+        android:id="@+id/setupScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:focusable="true"
+            android:focusableInTouchMode="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CouchStream"
+                android:textColor="#E8A52D"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2-player cloud gaming · LAN / Tailscale"
+                android:textColor="#8A8F98"
+                android:textSize="13sp"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/btnDiscover"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/discover"
+                android:backgroundTint="#E8A52D"
+                android:textColor="#111318" />
+
+            <LinearLayout
+                android:id="@+id/hostList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvNoHosts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/no_hosts"
+                android:textColor="#8A8F98"
+                android:textSize="12sp"
+                android:visibility="gone"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Or enter host IP manually:"
+                android:textColor="#B7BCC5"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp" />
+
+            <EditText
+                android:id="@+id/etHostIp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="192.168.1.20"
+                android:inputType="text"
+                android:textColor="#F2F4F7"
+                android:textColorHint="#5A6070"
+                android:backgroundTint="#3A4150" />
+
+            <EditText
+                android:id="@+id/etPin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/pin_hint"
+                android:inputType="numberPassword"
+                android:maxLength="6"
+                android:digits="0123456789"
+                android:textColor="#F2F4F7"
+                android:textColorHint="#5A6070"
+                android:backgroundTint="#3A4150" />
+
+            <EditText
+                android:id="@+id/etName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/name_hint"
+                android:inputType="textPersonName"
+                android:text="Android"
+                android:textColor="#F2F4F7"
+                android:textColorHint="#5A6070"
+                android:backgroundTint="#3A4150" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Slot:"
+                    android:textColor="#B7BCC5"
+                    android:gravity="center_vertical"
+                    android:paddingEnd="12dp" />
+
+                <Spinner
+                    android:id="@+id/spinSlot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:entries="@array/slots"
+                    android:backgroundTint="#3A4150" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnConnect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/connect"
+                android:backgroundTint="#4ED278"
+                android:textColor="#111318" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#8A8F98"
+                android:textSize="13sp"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ================= Stream screen ================= -->
+    <FrameLayout
+        android:id="@+id/streamScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <org.webrtc.SurfaceViewRenderer
+            android:id="@+id/videoView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Touch gamepad overlay (phones) -->
+        <com.couchstream.client.TouchControls
+            android:id="@+id/touchControls"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Status pill -->
+        <TextView
+            android:id="@+id/tvStreamStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="12dp"
+            android:background="#CC111318"
+            android:padding="8dp"
+            android:textColor="#4ED278"
+            android:textSize="12sp"
+            android:text="connecting…" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnToggleTouch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gamepad"
+                android:textSize="11sp"
+                android:backgroundTint="#CC3A4150"
+                android:textColor="#F2F4F7" />
+
+            <Button
+                android:id="@+id/btnDisconnect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/disconnect"
+                android:textSize="11sp"
+                android:backgroundTint="#CCB3452D"
+                android:textColor="#F2F4F7" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

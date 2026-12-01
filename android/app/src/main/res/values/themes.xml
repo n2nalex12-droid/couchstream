@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CouchStream" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">#111318</item>
+        <item name="android:statusBarColor">#111318</item>
+        <item name="android:navigationBarColor">#111318</item>
+        <item name="colorPrimary">#E8A52D</item>
+        <item name="colorAccent">#E8A52D</item>
+    </style>
+</resources>

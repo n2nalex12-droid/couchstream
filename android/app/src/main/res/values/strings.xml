@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CouchStream</string>
+    <string name="discover">Discover hosts</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="pin_hint">6-digit PIN</string>
+    <string name="name_hint">Player name</string>
+    <string name="no_hosts">No hosts found. Check the host is running and the phone is on the same LAN/Tailscale.</string>
+    <string name="pairing">Pairing…</string>
+    <string name="connecting">Connecting…</string>
+</resources>
