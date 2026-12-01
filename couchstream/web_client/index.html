@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CouchStream — Private Cloud Gaming</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Pairing Screen -->
+  <div id="pair-screen" class="screen">
+    <div class="card">
+      <div class="logo">🎮 CouchStream</div>
+      <p class="subtitle">Encrypted LAN &amp; Tailscale Cloud Gaming</p>
+
+      <div id="host-badge" class="host-badge">Connecting to host info…</div>
+
+      <form id="pair-form">
+        <label for="player-name">Your Name</label>
+        <input id="player-name" type="text" value="Player" maxlength="24" required />
+
+        <label for="player-slot">Controller Slot</label>
+        <select id="player-slot">
+          <option value="">Auto-assign (Recommended)</option>
+          <option value="1">Player 1 (Controller 1)</option>
+          <option value="2">Player 2 (Controller 2 — Host plays P1)</option>
+        </select>
+
+        <label for="pin-input">6-Digit Host PIN</label>
+        <input
+          id="pin-input"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          placeholder="000000"
+          autocomplete="one-time-code"
+          required
+        />
+
+        <button type="submit" id="pair-btn" class="btn-primary">Pair &amp; Play</button>
+      </form>
+
+      <div id="pair-error" class="error-msg hidden"></div>
+      <div class="security-note">🔒 Protected by TLS + WebRTC DTLS-SRTP End-to-End Encryption<br />📱 Works on Android phones &amp; tablets — on-screen controls appear automatically</div>
+    </div>
+  </div>
+
+  <!-- Streaming Screen -->
+  <div id="stream-screen" class="screen hidden">
+    <div class="top-bar" id="top-bar">
+      <div class="bar-left">
+        <span class="pill" id="slot-pill">Player 1</span>
+        <span class="pill" id="pad-pill">🎮 0 Pads</span>
+        <span class="pill" id="net-pill">Ping: -- ms | Loss: 0%</span>
+        <span class="pill" id="abr-pill">Auto</span>
+      </div>
+      <div class="bar-right">
+        <select id="quality-select" title="Stream Quality">
+          <option value="auto">Auto (ABR)</option>
+          <option value="ultra_low">480p 30fps (1.2 Mbps)</option>
+          <option value="low">720p 30fps (2.5 Mbps)</option>
+          <option value="balanced">720p 60fps (4.5 Mbps)</option>
+          <option value="high">1080p 60fps (7.5 Mbps)</option>
+          <option value="lan_max">1080p 60fps (12 Mbps LAN)</option>
+        </select>
+        <button id="touch-btn" class="btn-sm" title="Show/hide on-screen gamepad (touch devices)">🎮 Controls</button>
+        <button id="lock-btn" class="btn-sm">Capture Mouse</button>
+        <button id="fs-btn" class="btn-sm">Fullscreen</button>
+        <button id="disconnect-btn" class="btn-danger">Leave</button>
+      </div>
+    </div>
+
+    <div class="video-stage" id="video-stage">
+      <video id="remote-video" autoplay playsinline></video>
+      <div id="click-hint" class="click-hint">
+        Click video to capture Keyboard &amp; Mouse (press <b>ESC</b> to release) • Plug in a controller anytime
+      </div>
+
+      <!-- Virtual on-screen gamepad (auto-shown on touch devices; works great on phones) -->
+      <div id="touch-layer" class="touch-layer hidden">
+        <div class="tc-row tc-top">
+          <div class="tc-group">
+            <div class="tc-btn tc-trigger" data-trigger="lt">LT</div>
+            <div class="tc-btn tc-sm" data-bit="4">LB</div>
+          </div>
+          <div class="tc-group">
+            <div class="tc-btn tc-sm" data-bit="8">Back</div>
+            <div class="tc-btn tc-sm" data-bit="9">Start</div>
+          </div>
+          <div class="tc-group">
+            <div class="tc-btn tc-sm" data-bit="5">RB</div>
+            <div class="tc-btn tc-trigger" data-trigger="rt">RT</div>
+          </div>
+        </div>
+
+        <div class="tc-row tc-main">
+          <div class="tc-cluster">
+            <div class="dpad">
+              <div class="tc-btn dp dp-up" data-bit="12">▲</div>
+              <div class="tc-btn dp dp-left" data-bit="14">◀</div>
+              <div class="tc-btn dp dp-right" data-bit="15">▶</div>
+              <div class="tc-btn dp dp-down" data-bit="13">▼</div>
+            </div>
+            <div class="stick" id="stick-left"><div class="stick-nub"></div></div>
+          </div>
+
+          <div class="tc-cluster tc-cluster-right">
+            <div class="stick" id="stick-right"><div class="stick-nub"></div></div>
+            <div class="face">
+              <div class="tc-btn fb fb-y" data-bit="3">Y</div>
+              <div class="tc-btn fb fb-x" data-bit="2">X</div>
+              <div class="tc-btn fb fb-b" data-bit="1">B</div>
+              <div class="tc-btn fb fb-a" data-bit="0">A</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
