@@ -1,0 +1,5 @@
+-r requirements.txt
+# Windows high-FPS DXGI screen capture, WASAPI audio loopback, and virtual Xbox 360 gamepads
+dxcam>=0.0.5
+soundcard>=0.4.3
+vgamepad>=0.1.0

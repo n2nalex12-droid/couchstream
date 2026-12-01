@@ -1,0 +1,10 @@
+aiortc>=1.4.0
+av>=10.0.0
+fastapi>=0.92.0
+uvicorn>=0.17.6
+cryptography>=38.0.4
+httpx>=0.23.3
+numpy>=1.24.0
+opencv-python>=4.7.0
+mss>=9.0.1
+rich>=13.0.0

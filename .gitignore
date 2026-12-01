@@ -1,0 +1,17 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# CouchStream runtime certs & local state
+.couchstream/
+*.pem
+*.key
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
